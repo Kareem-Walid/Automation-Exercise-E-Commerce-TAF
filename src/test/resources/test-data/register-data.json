@@ -1,0 +1,26 @@
+{
+  "name": "Automation Test",
+  "email": "automation_test_",
+  "titleMale": "Mr",
+  "titleFemale": "Mrs",
+  "password": "Test@123",
+  "day": "15",
+  "month": "May",
+  "year": "2000",
+  "firstName": "Automation",
+  "lastName": "Test",
+  "company": "Automation Test Company",
+  "address1": "123 Test Street",
+  "address2": "Test City",
+  "country": "United States",
+  "state": "Test State",
+  "city": "Test City",
+  "zipcode": "12345",
+  "mobileNumber": "1234567890",
+
+
+  "messages": {
+    "error" : "Email Address already exist!"
+  }
+
+}

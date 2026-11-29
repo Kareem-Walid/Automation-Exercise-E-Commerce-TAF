@@ -1,0 +1,22 @@
+{
+  "product" :
+  {
+    "name": "Blue Top",
+    "price": "Rs. 500",
+    "quantity": "1",
+    "total": "Rs. 500"
+  },
+
+  "review":
+  {
+    "name"  : "automation",
+    "email" : "automation.tester@gmail.com",
+    "review": "Great Product"
+  },
+
+  "messages" :
+  {
+    "review" : "Thank you for your review."
+  }
+
+}

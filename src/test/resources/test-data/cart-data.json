@@ -1,0 +1,15 @@
+{
+  "product" :
+  {
+    "name": "Blue Top",
+    "price": "Rs. 500",
+    "quantity": "1",
+    "total": "Rs. 500"
+  },
+
+  "messages" :
+  {
+    "cartAdded" : "Your product has been added to cart."
+  }
+
+}

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================================ -->
+    <!-- Project identity                                             -->
+    <!-- ============================================================ -->
+    <groupId>com.automationexercise</groupId>
+    <artifactId>Automation-Exercise-E-Commerce-TAF</artifactId>
+    <name>Automation Exercise E-Commerce Automation Framework</name>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- ============================================================ -->
+    <!-- Properties: all versions and suite paths are defined here    -->
+    <!-- ============================================================ -->
+    <properties>
+
+        <!-- Java version used to compile the project -->
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+
+        <!-- File encoding -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Libraries versions -->
+        <seleniumVersion>4.52.0</seleniumVersion>
+        <testNGVersion>7.12.0</testNGVersion>
+        <slf4jSimpleVersion>2.0.20</slf4jSimpleVersion>
+        <slf4jApiVersion>2.0.20</slf4jApiVersion>
+        <log4jVersion>2.26.1</log4jVersion>
+        <gsonVersion>2.15.0</gsonVersion>
+
+        <!-- Allure versions (Allure 2 stable line, all compatible with each other) -->
+        <allureVersion>2.29.1</allureVersion>
+        <allureReportVersion>2.32.0</allureReportVersion>
+        <allureMavenVersion>2.12.0</allureMavenVersion>
+        <aspectjVersion>1.9.27</aspectjVersion>
+
+
+        <!-- TestNG suite files (paths relative to the project root) -->
+        <suite.login>Test Runner/P01_LoginSuite.xml</suite.login>
+        <suite.home>Test Runner/P02_HomeSuite.xml</suite.home>
+        <suite.cart>Test Runner/P03_CartSuite.xml</suite.cart>
+        <suite.checkout>Test Runner/P04_CheckoutSuite.xml</suite.checkout>
+        <suite.overview>Test Runner/P05_OverviewSuite.xml</suite.overview>
+        <suite.complete>Test Runner/P06_CompleteSuite.xml</suite.complete>
+        <suite.regression>Test Runner/RegressionSuite.xml</suite.regression>
+        <suite.smoke>Test Runner/SmokeSuite.xml</suite.smoke>
+
+    </properties>
+
+
+    <!-- ============================================================ -->
+    <!-- Build settings                                               -->
+    <!-- ============================================================ -->
+    <build>
+
+        <!-- Build output folder (instead of the default "target") -->
+        <directory>test-output/target/</directory>
+
+        <plugins>
+
+            <!-- Allure plugin: generates the Allure report (mvn allure:serve) -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allureMavenVersion}</version>
+
+                <!--                <executions>-->
+                <!--                    <execution>-->
+                <!--                        <phase>test</phase>-->
+                <!--                        <goals>-->
+                <!--                            <goal>-->
+                <!--                                serve-->
+                <!--                            </goal>-->
+                <!--                        </goals>-->
+                <!--                    </execution>-->
+
+                <!--                </executions>-->
+
+                <configuration>
+                    <reportVersion>${allureReportVersion}</reportVersion>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire plugin: runs the tests using the TestNG suite file -->
+            <!-- To run another suite, replace suite.smoke with suite.login, suite.regression, ... -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>
+                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectjVersion}/aspectjweaver-${aspectjVersion}.jar"
+                    </argLine>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>${suite.smoke}</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-testng</artifactId>
+                        <version>3.2.5</version>
+                    </dependency>
+
+                </dependencies>
+
+            </plugin>
+
+        </plugins>
+    </build>
+
+
+    <!-- ============================================================ -->
+    <!-- Dependencies                                                 -->
+    <!-- ============================================================ -->
+    <dependencies>
+
+        <!-- Selenium: browser automation -->
+        <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${seleniumVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Commons IO: file utilities (copy, read, delete files) -->
+        <!-- Source: https://mvnrepository.com/artifact/commons-io/commons-io -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.22.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- TestNG: test framework (annotations, assertions, suites) -->
+        <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testNGVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- SLF4J Simple: simple logging implementation for SLF4J -->
+        <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-simple -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4jSimpleVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- SLF4J API: logging interface -->
+        <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4jApiVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Log4j Core: logging implementation (writes logs to files) -->
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4jVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Log4j API: logging interface used in the code -->
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-api -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4jVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Gson: read and write JSON files (test data) -->
+        <!-- Source: https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>${gsonVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Allure TestNG: connects TestNG with the Allure report -->
+        <!-- (allure-plugin-api was removed: it is not needed and caused a version mismatch) -->
+        <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-testng -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>${allureVersion}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Shutterbug: take screenshots (full page or single element) -->
+        <!-- selenium-java is excluded because it is already added above -->
+        <!-- Source: https://mvnrepository.com/artifact/com.assertthat/selenium-shutterbug -->
+        <dependency>
+            <groupId>com.assertthat</groupId>
+            <artifactId>selenium-shutterbug</artifactId>
+            <version>1.6</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.seleniumhq.selenium</groupId>
+                    <artifactId>selenium-java</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+
+        <!-- Source: https://mvnrepository.com/artifact/com.jayway.jsonpath/json-path -->
+        <dependency>
+            <groupId>com.jayway.jsonpath</groupId>
+            <artifactId>json-path</artifactId>
+            <version>3.0.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple -->
+        <dependency>
+            <groupId>com.googlecode.json-simple</groupId>
+            <artifactId>json-simple</artifactId>
+            <version>1.1.1</version>
+            <scope>compile</scope>
+        </dependency>
+
+
+        <!-- Source: https://mvnrepository.com/artifact/ws.schild/jave-all-deps -->
+        <dependency>
+            <groupId>ws.schild</groupId>
+            <artifactId>jave-all-deps</artifactId>
+            <version>4.2.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.automation-remarks/video-recorder-testng -->
+        <dependency>
+            <groupId>com.automation-remarks</groupId>
+            <artifactId>video-recorder-testng</artifactId>
+            <version>2.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.automatedowl</groupId>
+            <artifactId>allure-environment-writer</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.jsoup/jsoup -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.24.1</version>
+            <scope>compile</scope>
+        </dependency>
+
+
+        <!-- Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>6.3.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.aspectj/aspectjweaver -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectjVersion}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+
+    </dependencies>
+
+
+</project>
+
