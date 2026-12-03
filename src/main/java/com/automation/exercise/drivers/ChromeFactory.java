@@ -10,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
+import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -32,7 +33,19 @@ public class ChromeFactory extends AbstractDriver {
         options.addArguments("--disable-dev-shm-usage");
         Map<String, Object> prefs = new HashMap<>();
         String userDir = System.getProperty("user.dir");
-        String downloadPath = Paths.get(userDir, "src", "test", "resources", "downloads").toString();
+
+        // In case u run on Windows
+        //if (System.getProperty("os.name").toLowerCase().contains("win")) {
+       // String downloadPath = Paths.get(userDir, "src", "test", "resources", "downloads").toString();
+
+        // In case u run on Linux
+        String downloadPath = userDir
+                + File.separator + "src"
+                + File.separator + "test"
+                + File.separator + "resources"
+                + File.separator + "downloads";
+
+
         prefs.put("profile.default_content_settings.popups", 0);
         prefs.put("download.prompt_for_download",false);
         prefs.put("download.default_directory",downloadPath);
