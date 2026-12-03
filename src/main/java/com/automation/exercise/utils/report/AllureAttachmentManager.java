@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.LoggerContext;
 
 import java.io.File;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -17,14 +18,13 @@ public class AllureAttachmentManager {
 
 
     public static void attachScreenshot(String name, String path) {
-        try {
-            Path screenshot = Path.of(path);
-            if (Files.exists(screenshot)) {
-                Allure.addAttachment(name, Files.newInputStream(screenshot));
-            } else {
-                LogsManager.error("Screenshot not found: " + path);
-            }
-
+        Path screenshot = Path.of(path);
+        if (!Files.exists(screenshot)) {
+            LogsManager.error("Screenshot not found: " + path);
+            return;
+        }
+        try (InputStream is = Files.newInputStream(screenshot)) {
+            Allure.addAttachment(name, "image/png", is, "png");
         } catch (Exception e) {
             LogsManager.error("Error attaching screenshot", e.getMessage());
         }
@@ -38,8 +38,8 @@ public class AllureAttachmentManager {
             File logFile = new File(LogsManager.LOGS_PATH + File.separator + "logs.log");
             ((LoggerContext) LogManager.getContext(false)).reconfigure();
 
-            if (logFile.exists()) {
-                Allure.attachment("Lchs.log", Files.readString(logFile.toPath()));
+            if (logFile.exists() && logFile.length() > 0) {
+                Allure.addAttachment("Logs", "text/plain", Files.readString(logFile.toPath()));
             }
 
         } catch (Exception e) {

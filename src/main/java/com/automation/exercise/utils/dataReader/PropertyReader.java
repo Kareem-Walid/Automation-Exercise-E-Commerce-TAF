@@ -37,12 +37,11 @@ public class PropertyReader {
     private static final Properties properties = loadProperties();
 
     public static String getProperty(String key) {
-        // أولاً: لو اتبعت من -D في الـ VM options يكسب (للتحكم من الـ command line)
         String value = System.getProperty(key);
         if (value != null) {
             return value;
         }
-        // ثانياً: اقرأ من ملف webapp.properties
+
         if (properties == null) {
             throw new RuntimeException("webapp.properties failed to load");
         }

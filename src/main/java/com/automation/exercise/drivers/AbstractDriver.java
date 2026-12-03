@@ -18,15 +18,26 @@ public abstract class AbstractDriver {
         public abstract WebDriver createDriver() throws URISyntaxException, MalformedURLException;
 
         protected void applyExecutionTypeOptions(ChromiumOptions<?> options) {
+                blockAds(options);
                 switch (PropertyReader.getProperty("EXECUTION_TYPE").toLowerCase()) {
-                        case "local" -> options.addExtensions(haram_Extension);
+                        //case "local" -> options.addExtensions(haram_Extension);
                         case "localheadless" -> {
-                                options.addExtensions(haram_Extension);
+                                //options.addExtensions(haram_Extension);
                                 options.addArguments("--headless=new", "--window-size=1920,1080");
                         }
                         case "remote" -> options.addArguments("--headless=new", "--window-size=1920,1080",
                                 "--disable-gpu", "--disable-extensions");
                 }
+        }
+
+
+        protected void blockAds(ChromiumOptions<?> options) {
+                options.addArguments("--host-resolver-rules="
+                        + "MAP *.googlesyndication.com 127.0.0.1, "
+                        + "MAP *.doubleclick.net 127.0.0.1, "
+                        + "MAP *.googleadservices.com 127.0.0.1, "
+                        + "MAP *.adtrafficquality.google 127.0.0.1, "
+                        + "MAP *.fundingchoicesmessages.google.com 127.0.0.1");
         }
 
 }

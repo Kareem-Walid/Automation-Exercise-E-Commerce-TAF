@@ -7,6 +7,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ElementActions {
 
@@ -66,18 +68,20 @@ public class ElementActions {
 
     //Getting text
     public String getText(By locator) {
-        return waitManager.fluentWait().until(d ->
-                {
-                    try {
-                        WebElement element = d.findElement(locator);
-                        scrollToElement(locator);
-                        String msg = element.getText();
-                        return !msg.isEmpty() ? msg : null;
-                    } catch (Exception e) {
-                        return null;
-                    }
+        return waitManager.fluentWait().until(d -> {
+            try {
+                WebElement element = d.findElement(locator);
+                scrollToElement(locator);
+                String msg = element.getText();
+                if (msg.isEmpty()) {
+                    msg = element.getAttribute("textContent");
                 }
-        );
+                return (msg != null && !msg.isBlank()) ? msg.trim() : null;
+            } catch (Exception e) {
+                LogsManager.info("getText failed: " + e);
+                return null;
+            }
+        });
     }
 
     public ElementActions uploadFile(By locator, String filePath) {
@@ -149,6 +153,19 @@ public class ElementActions {
         }
         );
         return this;
+    }
+
+
+    public List<String> getTextOfAll(By locator) {
+        return waitManager.fluentWait().until(d -> {
+            List<WebElement> elements = d.findElements(locator);
+            if (elements.isEmpty()) return null;
+            List<String> texts = new ArrayList<>();
+            for (WebElement e : elements) {
+                texts.add(e.getAttribute("textContent").trim());
+            }
+            return texts;
+        });
     }
 
 

@@ -26,19 +26,16 @@ public class CartPage {
         return By.xpath("(//a[contains(.,'" + productName + "')])[1]");
     }
 
-    private By getProductPrice (String productName) {
-
-        return By.xpath("(//h4 /a[contains(.,'"+productName+"')] //following::td[@class='cart_price'] /p)[1]");
+    private By getProductPrice(String productName) {
+        return By.xpath("//a[normalize-space()='" + productName + "']/ancestor::tr//td[@class='cart_price']/p");
     }
 
-    private By getProductQuantity (String productName) {
-
-        return By.xpath("(//h4 /a[contains(.,'"+productName+"')] //following::td[@class='cart_quantity'] //button)[1]");
+    private By getProductQuantity(String productName) {
+        return By.xpath("//a[normalize-space()='" + productName + "']/ancestor::tr//td[@class='cart_quantity']/button");
     }
 
-    private By getProductTotalPrice (String productName) {
-
-        return By.xpath("(//h4 /a[contains(.,'"+productName+"')] //following::td[@class='cart_total'] //p)[1]");
+    private By getProductTotalPrice(String productName) {
+        return By.xpath("//a[normalize-space()='" + productName + "']/ancestor::tr//p[@class='cart_total_price']");
     }
 
     private By removeProductDL(String productName) {
@@ -72,9 +69,9 @@ public class CartPage {
                                                String expectedProductTotalPrice){
 
         String actualProductName       = driver.element().getText(getProductName(expectedProductName));
-        String actualProductPrice      = driver.element().getText(getProductPrice(expectedProductPrice));
-        String actualProductQuantity   = driver.element().getText(getProductQuantity(expectedProductQuantity));
-        String actualProductTotalPrice = driver.element().getText(getProductTotalPrice(expectedProductTotalPrice));
+        String actualProductPrice      = driver.element().getText(getProductPrice(expectedProductName));
+        String actualProductQuantity   = driver.element().getText(getProductQuantity(expectedProductName));
+        String actualProductTotalPrice = driver.element().getText(getProductTotalPrice(expectedProductName));
 
         driver.validation().Equals(actualProductName,expectedProductName,"Product Name isn't matched")
                            .Equals(actualProductPrice,expectedProductPrice,"Product Price isn't matched")

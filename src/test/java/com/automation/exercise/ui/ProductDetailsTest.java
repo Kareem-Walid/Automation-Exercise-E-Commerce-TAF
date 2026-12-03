@@ -58,7 +58,7 @@ public class ProductDetailsTest extends BaseTest {
     public void setUp(){
         driver = new GUIDriver();
         new NavigationBarComponent(driver).navigate();
-        driver.browser().closeExtensionTab("PordaAI");
+        //driver.browser().closeExtensionTab();
 
     }
 

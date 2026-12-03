@@ -5,6 +5,7 @@ import com.automation.exercise.pages.components.NavigationBarComponent;
 import com.automation.exercise.utils.dataReader.PropertyReader;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 public class LoginSignupPage {
 
@@ -32,13 +33,13 @@ public class LoginSignupPage {
     private final By SIGNUP_ERROR = By.cssSelector(".signup-form p");
 
 
-    private final By SUBSCRIPTION_INPUT = By.id("susbscribe_email");
-    private final By SUBSCRIPTION_BTN = By.id("subscribe");
 
-    // Actions
 
-    @Step("Navigate to Signup Page")
-    public LoginSignupPage navigateToSignupPage() {
+
+
+    // # Actions
+    @Step("Navigate to Signup / Login Page")
+    public LoginSignupPage navigate() {
         driver.browser().navigateTo(LOGIN_URL);
         return this;
     }
@@ -80,22 +81,11 @@ public class LoginSignupPage {
         return this;
     }
 
-    @Step("Enter subscription email: {email}")
-    public LoginSignupPage enterSubscriptionEmail(String email) {
-        driver.element().type(SUBSCRIPTION_INPUT, email);
-        return this;
-    }
-
-    @Step("Click on subscription button")
-    public LoginSignupPage clickSubscriptionButton() {
-        driver.element().click(SUBSCRIPTION_BTN);
-        return this;
-    }
 
 
     // Validation
 
-    @Step("Get login label text")
+    @Step("Verify Signup / Login Page")
     public LoginSignupPage verifyLoginSignupPage() {
         driver.verification().isElementVisible(LOGIN_LABEL);
         return this;
@@ -117,6 +107,13 @@ public class LoginSignupPage {
 
     }
 
+    private final By SIGNUP_NAME_INPUT = By.cssSelector("[data-qa='signup-name']");
+
+    @Step("Get validation message of Name field")
+    public String getFieldValidationMessage() {
+        WebElement nameInput = driver.element().findElement(SIGNUP_NAME_INPUT);
+        return nameInput.getDomProperty("validationMessage");
+    }
 
 
 }

@@ -16,6 +16,8 @@
        "total": "Rs. 500"
      },
 
+    "searchKeyword" : "women",
+
   "messages" :
   {
     "cartAdded" : "Your product has been added to cart."

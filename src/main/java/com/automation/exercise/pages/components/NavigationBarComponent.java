@@ -27,7 +27,7 @@ public class NavigationBarComponent {
     private final By VIDEO_TUTORIALS_BTN = By.xpath("//a[.=\" Video Tutorials\"]");
     private final By CONTACT_BTN = By.xpath("//a[.=\" Contact us\"]");
     private final By HOMEPAGE_LABEL =By.cssSelector("h1 > span");
-    private final By USER_LABEL = By.xpath("//a[contains(.,'Logged in as')]");
+    private final By USER_LABEL = By.xpath("//a[contains(.,'Logged in as')]/b");
     // TODO: add this locator after signup
     private final By LOGOUT_BTN = By.xpath("");
 
@@ -104,11 +104,10 @@ public class NavigationBarComponent {
 
 
     @Step("Validate you are logged in")
-    public NavigationBarComponent verifyUserLabel(){
-
+    public NavigationBarComponent verifyUserLabel(String expectedName){
         String actualName = driver.element().getText(USER_LABEL);
         LogsManager.info("Verify user name is " + actualName);
-        driver.verification().Equals(actualName, "Logged in as " + PropertyReader.getProperty("name"), "Error in login" );
+        driver.verification().Equals(actualName,expectedName, "Error in login" );
         return this;
     }
 

@@ -39,10 +39,11 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
 
     public void onExecutionFinish() {
         try {
-            AllureReportGenerator.generateReports(false);
             AllureReportGenerator.copyHistory();
+            AllureReportGenerator.generateReports(false);
             AllureReportGenerator.generateReports(true);
             AllureReportGenerator.openReport(AllureReportGenerator.renameReport());
+
         } catch (Throwable t) {
             t.printStackTrace();
         }
@@ -54,7 +55,7 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
 
         if(method.isTestMethod())
         {
-            if(testResult.getInstance() instanceof UITest){
+            if (isUITest(testResult)){
                 ScreenRecordManager.startRecording();
             }
             LogsManager.info("Test Case: "+testResult.getName()+" started");
@@ -65,10 +66,13 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
         WebDriver driver = null;
         if (method.isTestMethod()) {
 
-            if(testResult.getInstance() instanceof UITest){
+            if (isUITest(testResult)){
                 ScreenRecordManager.stopRecording(testResult.getName());
                 if (testResult.getInstance() instanceof WebDriverProvider provider)
                     driver = provider.getWebDriver();
+
+                // TODO: Delete it
+                LogsManager.info("Status = " + testResult.getStatus() + " | driver = " + driver);
                 switch (testResult.getStatus()) {
                     case ITestResult.SUCCESS ->
                             ScreenShotManager.takeFullPageScreenshot(driver, "passed-" + testResult.getName());
@@ -88,7 +92,7 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
     }
 
     public void onTestSuccess(ITestResult result) {
-        LogsManager.info("Test Case " + result.getName() + " passed");
+             LogsManager.info("Test Case " + result.getName() + " passed");
     }
 
     public void onTestFailure(ITestResult result) {
@@ -96,19 +100,8 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
     }
 
     public void onTestSkipped(ITestResult result) {
-                LogsManager.info("Test Case " + result.getName() + " skipped");
+            LogsManager.info("Test Case " + result.getName() + " skipped");
     }
-
-
-
-
-
-
-
-
-
-
-
 
 
     private void cleanTestOutputDirectories() {
@@ -116,7 +109,7 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
         FileUtils.cleanDirectory(new File(ScreenShotManager.SCREENSHOTS_PATH));
         FileUtils.cleanDirectory(new File(ScreenRecordManager.RECORDINGS_PATH));
         FileUtils.cleanDirectory(new File("src/test/resources/downloads"));
-        FileUtils.forceDelete(new File(LogsManager.LOGS_PATH + File.separator + "test.log"));
+        // FileUtils.forceDelete(new File(LogsManager.LOGS_PATH + File.separator + "test.log"));
     }
 
 
@@ -127,7 +120,10 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
     }
 
 
-
+    private boolean isUITest(ITestResult result) {
+        return result.getTestClass().getRealClass().isAnnotationPresent(UITest.class)
+                || result.getMethod().getConstructorOrMethod().getMethod().isAnnotationPresent(UITest.class);
+    }
 
 
 }

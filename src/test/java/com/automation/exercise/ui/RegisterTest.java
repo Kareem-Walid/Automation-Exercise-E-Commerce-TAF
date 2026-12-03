@@ -9,28 +9,45 @@ import com.automation.exercise.pages.components.NavigationBarComponent;
 import com.automation.exercise.BaseTest;
 import com.automation.exercise.utils.TimeManager;
 import com.automation.exercise.utils.dataReader.JsonReader;
+import com.automation.exercise.utils.report.TestType;
+import io.qameta.allure.*;
+import jdk.jfr.Description;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 
+
+
+@Epic("Automation Exercise")
+@Feature("UI User Management")
+@Story("Register Test")
+@Owner("Kareem")
 @UITest
+
 public class RegisterTest extends BaseTest {
 
     String timeStamp = TimeManager.getTimeStamp();
-    // Tests
-    @Test(alwaysRun = false)
-    public void validSignupTC(){
+
+
+    @Test(description = "Register a new user with valid data", groups = {"smoke", "regression"})
+    @Description("Verify that a new user can sign up successfully and see 'Account Created' + Delete Account ")
+    @Severity(SeverityLevel.BLOCKER)
+    @TmsLink("RT-TC-01")
+    @Issue("12")
+    @TestType("Positive")
+
+    public void validSignupTC() {
 
         new LoginSignupPage(driver)
-                .navigateToSignupPage()
+                .navigate()
                 .verifyLoginSignupPage();
-
 
         new LoginSignupPage(driver)
                 .enterSignupName(testData.getJsonReader("name"))
-                .enterSignupEmail(testData.getJsonReader("email")+timeStamp+"@gmail.com")
+                .enterSignupEmail(testData.getJsonReader("email") + timeStamp + "@gmail.com")
                 .clickSignupButton();
 
         new SignupPage(driver)
@@ -58,13 +75,18 @@ public class RegisterTest extends BaseTest {
 
 
         new UserManagementAPI()
-                .deleteUserAccount(testData.getJsonReader("email")+ timeStamp+"@gmail.com"
-                        ,testData.getJsonReader("password"))
+                .deleteUserAccount(testData.getJsonReader("email") + timeStamp + "@gmail.com"
+                        , testData.getJsonReader("password"))
                 .verifyUserdeletedSuccessfully();
     }
 
 
-    @Test
+    @Test(description = "Show error when registering with an existing email", groups = {"regression"})
+    @Description("Create an account via API, then try to sign up with the same email from UI "
+            + "and verify the 'Email Address already exist!' error message appears")
+    @Severity(SeverityLevel.CRITICAL)
+    @TmsLink("RT-TC-02")
+    @TestType("Negative")
     public void verifyErrorMsgWhenCreateRegisteredAccountTC(){
         // precondition: create an account using API
         new UserManagementAPI().createUserAccount(
@@ -89,7 +111,7 @@ public class RegisterTest extends BaseTest {
         .verifyUserCreatedSuccessfully();
 
         new LoginSignupPage(driver)
-                .navigateToSignupPage()
+                .navigate()
                 .enterSignupName(testData.getJsonReader("name"))
                 .enterSignupEmail(testData.getJsonReader("email")+ timeStamp +"@gmail.com")
                 .clickSignupButton()
@@ -103,14 +125,35 @@ public class RegisterTest extends BaseTest {
      }
 
 
+    @Test(description = "Show validation error when signing up with empty name", groups = {"regression"})
+    @Description("Leave Name empty, enter email, click Signup, " + "verify browser validation message appears and user stays on login page")
+    @Severity(SeverityLevel.NORMAL)
+    @TmsLink("RT-TC-03")
+    @TestType("Negative")
+    public void verifySignupWithEmptyNameTC() {
+
+        new LoginSignupPage(driver)
+                .navigate()
+                .enterSignupEmail(testData.getJsonReader("email")+ timeStamp +"@gmail.com")
+                .clickSignupButton();
+
+
+        String msg = new LoginSignupPage(driver).getFieldValidationMessage();
+        Assert.assertFalse(msg.isEmpty(), "Validation message should appear");
+
+        Assert.assertTrue(driver.browser().getCurrentUrl().contains("/login"));
+    }
 
 
 
 
+
+
+    // ==================================================================================
     // Configuration
     @BeforeClass
     protected void preCondition() {
-        testData = new JsonReader("register-data");
+        testData = new JsonReader("Register-Data");
     }
 
 
@@ -118,12 +161,12 @@ public class RegisterTest extends BaseTest {
     public void setUp(){
         driver = new GUIDriver();
         new NavigationBarComponent(driver).navigate();
-        driver.browser().closeExtensionTab("PordaAI");
+        //driver.browser().closeExtensionTab();
 
     }
 
     @AfterMethod
     public void tearDown(){
-        // driver.quitDriver();
+        driver.quitDriver();
     }
 }

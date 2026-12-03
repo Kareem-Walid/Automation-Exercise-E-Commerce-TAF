@@ -8,7 +8,10 @@ import com.automation.exercise.pages.components.NavigationBarComponent;
 import com.automation.exercise.BaseTest;
 import com.automation.exercise.utils.TimeManager;
 import com.automation.exercise.utils.dataReader.JsonReader;
+import com.automation.exercise.utils.report.TestType;
 import io.qameta.allure.*;
+import jdk.jfr.Description;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
@@ -17,7 +20,7 @@ import org.testng.annotations.Test;
 
 @Epic("Automation Exercise")
 @Feature("UI User Management")
-// @Stroy("Login Test")
+@Story("Login Test")
 @Owner("Kareem")
 @UITest
 public class LoginTest extends BaseTest {
@@ -25,14 +28,16 @@ public class LoginTest extends BaseTest {
     String timeStamp = TimeManager.getTimeStamp();
 
 
-    @Description("Verify that user can login successfully with valid credentials")
+    @Test(description = "Login with valid data", groups = {"regression"})
+    @Description("Login to the account with valid data ")
     @Severity(SeverityLevel.CRITICAL)
-    @Test
+    @TmsLink("LT-TC-01")
+    @TestType("Positive")
     public void validLoginTC(){
-       // Pre-Condition: Create new account
+        // Pre-Condition: Create new account
         new UserManagementAPI().createUserAccount(
                         testData.getJsonReader("name"),
-                        testData.getJsonReader("email")+ timeStamp+"@gmail.com",
+                        testData.getJsonReader("email") + timeStamp + "@gmail.com",
                         testData.getJsonReader("password"),
                         testData.getJsonReader("titleMale"),
                         testData.getJsonReader("day"),
@@ -52,12 +57,13 @@ public class LoginTest extends BaseTest {
                 .verifyUserCreatedSuccessfully();
 
         new LoginSignupPage(driver)
-                .navigateToSignupPage()
+                .navigate()
                 .enterLoginEmail(testData.getJsonReader("email")+ timeStamp+"@gmail.com")
                 .enterLoginPassword(testData.getJsonReader("password"))
                 .clickLoginButton()
                 .navigationBar
-                .verifyUserLabel();
+                .verifyUserLabel(testData.getJsonReader("name"));
+
 
         new UserManagementAPI()
                 .deleteUserAccount(testData.getJsonReader("email")+ timeStamp+"@gmail.com"
@@ -68,6 +74,30 @@ public class LoginTest extends BaseTest {
 
 
 
+    @Test(description = "Show validation error when Login with empty email", groups = {"regression"})
+    @Description("Leave email empty, click login, " + "verify browser validation message appears and user stays on login page")
+    @Severity(SeverityLevel.NORMAL)
+    @TmsLink("LT-TC-02")
+    @TestType("Negative")
+    public void verifyLoginWithEmptyEmailTC() {
+
+        new LoginSignupPage(driver)
+                .navigate()
+                .enterLoginPassword(testData.getJsonReader("password"))
+                .clickLoginButton();
+
+
+        String msg = new LoginSignupPage(driver).getFieldValidationMessage();
+        Assert.assertFalse(msg.isEmpty(), "Validation message should appear");
+
+        Assert.assertTrue(driver.browser().getCurrentUrl().contains("/login"));
+    }
+
+
+
+
+
+    // ==================================================================================
     // Configuration
     @BeforeClass
     protected void preCondition() {
@@ -80,13 +110,13 @@ public class LoginTest extends BaseTest {
     public void setUp(){
         driver = new GUIDriver();
         new NavigationBarComponent(driver).navigate();
-        driver.browser().closeExtensionTab("PordaAI");
+        //driver.browser().closeExtensionTab();
 
     }
 
     @AfterMethod
     public void tearDown(){
-        // driver.quitDriver();
+        driver.quitDriver();
     }
 
 

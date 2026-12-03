@@ -53,12 +53,12 @@ public class InvoiceTest extends BaseTest {
     public void loginToAccount(){
         // TODO: Use Cookies insted of using UI Login
         new LoginSignupPage(driver)
-                .navigateToSignupPage()
+                .navigate()
                 .enterLoginEmail(testData.getJsonReader("email")+ timeStamp+"@gmail.com")
                 .enterLoginPassword(testData.getJsonReader("password"))
                 .clickLoginButton()
                 .navigationBar
-                .verifyUserLabel();
+                .verifyUserLabel(testData.getJsonReader("name"));
 
     }
 
@@ -152,7 +152,7 @@ public class InvoiceTest extends BaseTest {
 
         driver = new GUIDriver();
         new NavigationBarComponent(driver).navigate();
-        driver.browser().closeExtensionTab("PordaAI");
+       // driver.browser().closeExtensionTab();
     }
 
 

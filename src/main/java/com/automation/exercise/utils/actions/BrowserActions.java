@@ -52,7 +52,7 @@ public class BrowserActions {
     }
 
 
-    public void closeExtensionTab(String keyword) {
+    public void closeExtensionTab() {
         String currentWindowHandle = driver.getWindowHandle();
         waitManager.fluentWait().until(
                 d ->

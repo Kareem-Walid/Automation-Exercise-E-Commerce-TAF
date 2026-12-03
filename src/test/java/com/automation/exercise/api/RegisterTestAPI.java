@@ -54,7 +54,7 @@ public class RegisterTestAPI extends BaseTest {
 
         driver = new GUIDriver();
         new NavigationBarComponent(driver).navigate();
-        driver.browser().closeExtensionTab("PordaAI");
+        //driver.browser().closeExtensionTab();
     }
 
 

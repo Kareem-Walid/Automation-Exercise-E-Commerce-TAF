@@ -35,6 +35,7 @@ public class AllureReportGenerator {
     public static void openReport(String reportFileName) {
 
         if (!getProperty("EXECUTION_TYPE").toLowerCase().contains("local")) return;
+        if (!getProperty("OPEN_REPORT").equalsIgnoreCase("true")) return;
 
         Path reportPath = AllureConstants.REPORT_PATH.resolve(reportFileName);
         switch (OSUtils.getCurrentOS()) {
@@ -47,8 +48,11 @@ public class AllureReportGenerator {
     public static void copyHistory() {
 
         try {
-            FileUtils.copyDirectory(HISTORY_FOLDER.toFile(), RESULTS_HISTORY_FOLDER.toFile());
-
+            if (HISTORY_FOLDER.toFile().exists()) {
+                FileUtils.copyDirectory(HISTORY_FOLDER.toFile(), RESULTS_HISTORY_FOLDER.toFile());
+            } else {
+                LogsManager.info("No previous Allure history found (first run).");
+            }
         } catch (Exception e) {
             LogsManager.error("Error copying history files", e.getMessage());
         }
