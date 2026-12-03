@@ -27,6 +27,9 @@ public class ChromeFactory extends AbstractDriver {
         options.addArguments("--disable-popup-blocking");
         options.addArguments("--disable-infobars");
         options.addArguments("--start-maximized");
+        options.addArguments("--window-size=1920,1080");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
         Map<String, Object> prefs = new HashMap<>();
         String userDir = System.getProperty("user.dir");
         String downloadPath = Paths.get(userDir, "src", "test", "resources", "downloads").toString();

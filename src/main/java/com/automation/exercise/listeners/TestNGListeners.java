@@ -71,8 +71,6 @@ public class TestNGListeners implements ISuiteListener, IExecutionListener, IInv
                 if (testResult.getInstance() instanceof WebDriverProvider provider)
                     driver = provider.getWebDriver();
 
-                // TODO: Delete it
-                LogsManager.info("Status = " + testResult.getStatus() + " | driver = " + driver);
                 switch (testResult.getStatus()) {
                     case ITestResult.SUCCESS ->
                             ScreenShotManager.takeFullPageScreenshot(driver, "passed-" + testResult.getName());
