@@ -2,10 +2,10 @@ name: E2E-Regression-Pipline.yml
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
     branches:
-      - master
+      - main
   schedule:
     - cron: '0 21 * * *'
   workflow_dispatch:
