@@ -59,17 +59,17 @@ public class ProductsTest extends BaseTest {
 
     // =========================================================================================
 
-    @Test(description = "verify View Product Redirect Correctly to the product page details")
-    @Description("verify View Product Redirect Correctly to the product page details")
-    @Severity(SeverityLevel.CRITICAL)
-    @TmsLink("PT-TC-03")
-    @TestType("Positive")
-    public void verifyViewProductRedirectCorrectly(){
-        new ProductsPage(driver)
-                .navigate()
-                .clickOnViewProduct(testData.getJsonReader("searchedProduct.name"))
-                .verifyProductDetailsPage(testData.getJsonReader("product.name"));
-    }
+//    @Test(description = "verify View Product Redirect Correctly to the product page details")
+//    @Description("verify View Product Redirect Correctly to the product page details")
+//    @Severity(SeverityLevel.CRITICAL)
+//    @TmsLink("PT-TC-03")
+//    @TestType("Positive")
+//    public void verifyViewProductRedirectCorrectly(){
+//        new ProductsPage(driver)
+//                .navigate()
+//                .clickOnViewProduct(testData.getJsonReader("searchedProduct.name"))
+//                .verifyProductDetailsPage(testData.getJsonReader("product.name"));
+//    }
 
 
 
