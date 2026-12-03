@@ -35,7 +35,7 @@
         <!-- Allure versions (Allure 2 stable line, all compatible with each other) -->
         <allureVersion>2.29.1</allureVersion>
         <allureReportVersion>2.32.0</allureReportVersion>
-        <allureMavenVersion>2.12.0</allureMavenVersion>
+        <allureMavenVersion>3.2.0</allureMavenVersion>
         <aspectjVersion>1.9.27</aspectjVersion>
 
 
