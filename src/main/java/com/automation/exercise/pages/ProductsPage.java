@@ -46,17 +46,17 @@ public class ProductsPage {
 
     @Step("Get product price")
     private By productPrice(String productName) {
-        return By.xpath("//div[@class='overlay-content' ] /p[ .='" + productName + "'] //preceding-sibling :: h2");
+        return By.xpath("//div[@class='features_item'] //div[@class='overlay-content' ] /p[ .='" + productName + "'] //preceding-sibling :: h2");
     }
 
     @Step("Hover on product")
     private By hoverOnProduct(String productName) {
-        return By.xpath("//div[@class='productinfo text-center' ] /p[ .='" + productName + "'] ");
+        return By.xpath("//div[@class='features_item'] //div[@class='productinfo text-center' ] /p[ .='" + productName + "'] ");
     }
 
     @Step("Click on add to cart")
     private By addToCartButton(String productName) {
-        return By.xpath("//div[@class='productinfo text-center' ] /p[ .='" + productName + "'] //following-sibling :: a");
+        return By.xpath("//div[@class='features_items'] //div[@class='overlay-content' ] /p[ .= '" + productName + "' ] //following-sibling: :a");
     }
 
     @Step("Click on view product")

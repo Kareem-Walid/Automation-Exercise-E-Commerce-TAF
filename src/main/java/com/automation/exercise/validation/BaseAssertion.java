@@ -63,10 +63,9 @@ protected  BaseAssertion(WebDriver driver){
 
 
     public void assertFileExists(String fileName,String message){
-        waitManager.fluentWait().until(
-          d-> FileUtils.isFileExists(fileName)
-        );
-        assertTrue(FileUtils.isFileExists(fileName),message);
+
+        boolean fileExists = FileUtils.isFileExist(fileName,3);
+        assertTrue(FileUtils.isFileExists(fileName), message);
     }
 
 

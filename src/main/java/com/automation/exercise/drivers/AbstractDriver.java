@@ -25,7 +25,8 @@ public abstract class AbstractDriver {
                                 //options.addExtensions(haram_Extension);
                                 options.addArguments("--headless=new", "--window-size=1920,1080");
                         }
-                        case "remote" -> options.addArguments("--headless=new", "--window-size=1920,1080",
+                        case "remote" ->
+                                options.addArguments("--headless=new", "--window-size=1920,1080",
                                 "--disable-gpu", "--disable-extensions");
                 }
         }
