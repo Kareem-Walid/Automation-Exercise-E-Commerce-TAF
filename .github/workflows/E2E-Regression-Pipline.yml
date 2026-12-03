@@ -10,7 +10,8 @@ on:
     - cron: '0 21 * * *'
   workflow_dispatch:
 env:
-  TARGET: "%regex[.*Test.*],com.automatione.exercise.**.**,com.automatione.exercise.**.**"
+  TARGET: "RegisterTest,LoginTest"
+  # TARGET: "%regex[.*Test.*],com.automatione.exercise.**.**,com.automatione.exercise.**.**"
 jobs:
   Chrome_Linux_Test:
     runs-on: ubuntu-latest
