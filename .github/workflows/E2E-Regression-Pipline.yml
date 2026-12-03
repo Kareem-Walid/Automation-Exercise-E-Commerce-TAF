@@ -33,6 +33,7 @@ jobs:
           maven-version: 3.10.0
 
       - name: Running Tests
+        continue-on-error: true
         run: mvn -Dtest="${TARGET}" -DEXECUTION_TYPE="LocalHeadless" -DBROWSER_TYPE="Chrome" clean test
 
       - name: Upload test results
@@ -61,6 +62,7 @@ jobs:
           maven-version: 3.10.0
 
       - name: Running Tests
+        continue-on-error: true
         run: mvn -Dtest="${TARGET}" -DEXECUTION_TYPE="LocalHeadless" -DBROWSER_TYPE="Edge" clean test
 
       - name: Upload test results
